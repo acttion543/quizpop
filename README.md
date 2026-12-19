@@ -162,6 +162,8 @@ Firestore ใช้คอลเลกชัน quizpopQuizzes, quizpopRooms แ�
 ฟอนต์ Noto Sans Thai และ Chakra Petch ใช้ next/font เพื่อเสิร์ฟจากเว็บเอง
 
 แนวทางเฉพาะแอปอยู่ใน [design-system/quizpop/pages/arena.md](design-system/quizpop/pages/arena.md)
+หน้าแอดมินใช้เมนูน้ำเงินเข้ม ปุ่มหลักสีทอง และฟอร์มคำถามที่รองรับมือถือ ตาม [แนวทางแอดมิน](design-system/quizpop/pages/admin.md)
+ตรวจการค้นหา สร้าง/แก้ไขควิซ เลือกเฉลย บันทึก และ keyboard focus ด้วย AdminApp จริงใน fixture ที่ mock API พร้อมตรวจจอ 375/390/768/1024/1440px
 ตรวจภาพด้วย Chromium ที่ viewport 390/768/1440px; หน้าภายในเกมใช้ข้อมูลจำลองแยกจาก production
 
 ## รองรับการตอบพร้อมกัน

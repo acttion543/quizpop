@@ -35,6 +35,7 @@ import {
   submitAnswer,
   validateQuestions,
 } from "@/lib/engine";
+import { QuizStagePreview } from "@/components/quiz-stage-preview";
 import { AuthPortal } from "@/components/auth-portal";
 import { AnswerPanel } from "@/components/answer-panel";
 import { GameResults } from "@/components/game-results";
@@ -425,31 +426,33 @@ function AdminApp() {
       <GameScreen route={route} solo={solo} setSolo={setSolo} onHome={home} />
     );
   return (
-    <div className="app-shell">
+    <div className="app-shell admin-shell">
       <aside className="sidebar">
         <Brand />
-        <div className="workspace-label">LET’S MAKE IT FUN</div>
+        <div className="workspace-label">พื้นที่ผู้จัดเกม</div>
         <nav aria-label="เมนูหลัก">
           <button
             className={view === "discover" ? "nav-item active" : "nav-item"}
+            aria-current={view === "discover" ? "page" : undefined}
             onClick={() => {
               setView("discover");
               setFilter("ทั้งหมด");
             }}
           >
             <Home size={20} />
-            ค้นพบควิซ
+            หน้าหลัก
             <span className="nav-active-dot" />
           </button>
           <button
             className={view === "library" ? "nav-item active" : "nav-item"}
+            aria-current={view === "library" ? "page" : undefined}
             onClick={() => {
               setView("library");
               setFilter("ทั้งหมด");
             }}
           >
             <BookOpen size={20} />
-            ควิซของฉัน<span className="nav-count">{custom.length}</span>
+            คลังควิซ<span className="nav-count">{custom.length}</span>
           </button>
           <button
             className="nav-item"
@@ -459,7 +462,7 @@ function AdminApp() {
             }}
           >
             <Gamepad2 size={20} />
-            เข้าร่วมเกม
+            เข้าร่วม
           </button>
         </nav>
         <div className="sidebar-callout">
@@ -474,7 +477,7 @@ function AdminApp() {
           </p>
           <button onClick={() => setEditor(blank())}>
             <Plus size={16} />
-            สร้างควิซแรก
+            สร้างควิซใหม่
           </button>
           <span className="callout-star">✧</span>
         </div>
@@ -484,16 +487,16 @@ function AdminApp() {
             เริ่มต้นใช้งาน
           </button>
           <span className="sidebar-footnote">
-            Made for curious minds. <span>✦</span>
+            ให้ทุกคนได้โชว์สิ่งที่รู้
           </span>
         </div>
       </aside>
       <main className="dashboard">
         <header className="topbar">
           <div>
-            <span className="eyebrow">YOUR DAILY DOSE OF FUN</span>
+            <span className="eyebrow">ศูนย์จัดการควิซ</span>
             <p>
-              พร้อมให้ความสนุกเริ่มต้นหรือยัง? <span>👋</span>
+              วันนี้จะจัดเกมอะไรดี?
             </p>
           </div>
           <div className="top-actions">
@@ -510,7 +513,7 @@ function AdminApp() {
             >
               <HelpCircle size={22} />
             </button>
-            <div className="profile-avatar">😎</div>
+            <div className="profile-avatar" aria-label="ผู้จัดเกม"><Users size={22} aria-hidden="true" /></div>
           </div>
         </header>
         {error && !selected && !joinOpen && (
@@ -520,92 +523,27 @@ function AdminApp() {
         )}
         {view === "discover" ? (
           <>
-            <section className="hero">
-              <div className="hero-text">
-                <span className="hero-kicker">
-                  <span />
-                  TURN QUESTIONS INTO CONNECTIONS
-                </span>
-                <h1>
-                  คำถามธรรมดา
-                  <br />
-                  ความสนุก
-                  <span className="hero-underline">
-                    ไม่ธรรมดา
-                    <svg viewBox="0 0 270 16" preserveAspectRatio="none">
-                      <path
-                        d="M3 11Q130 -2 267 8"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="6"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="hero-exclamation">!</span>
-                </h1>
-                <p>
-                  ชวนเพื่อนมาประลองไหวพริบ ตอบให้ไว เก็บแต้มให้ทัน
-                  <br className="desktop-break" />
-                  แล้วเปลี่ยนทุกช่วงเวลาให้เป็นเกมที่น่าจดจำ
-                </p>
-                <div className="hero-actions">
-                  <button
-                    className="button dark"
-                    disabled={!primaryQuiz}
-                    onClick={() => setSelected(primaryQuiz)}
-                  >
-                    <Play size={17} fill="currentColor" />
-                    เริ่มจัดเกม
+            <section className="admin-hero">
+              <div className="admin-hero-content">
+                <span className="admin-hero-kicker"><Zap size={16} aria-hidden="true" />ทุกเกมดี ๆ เริ่มจากคุณ</span>
+                <h1>จัดเกมให้พร้อม<br />แล้วชวนทุกคนมาลุ้น</h1>
+                <p>เลือกควิซ เปิดห้อง แล้วส่งรหัสหรือ QR ให้ผู้เล่น<br className="desktop-break" />คุณเป็นคนกดเริ่ม ความสนุกเริ่มพร้อมกันทุกคน</p>
+                <div className="admin-hero-actions">
+                  <button className="button admin-gold" disabled={!primaryQuiz}
+                    onClick={() => setSelected(primaryQuiz)}>
+                    <Play size={18} fill="currentColor" aria-hidden="true" />เลือกควิซเปิดห้อง
                   </button>
-                  <button
-                    className="hero-demo"
-                    disabled={!primaryQuiz}
-                    onClick={() => practice(primaryQuiz)}
-                  >
-                    ลองเล่นคนเดียว
-                    <ArrowUpRight size={18} />
+                  <button className="button admin-outline" onClick={() => setEditor(blank())}>
+                    <Plus size={18} aria-hidden="true" />สร้างควิซใหม่
                   </button>
                 </div>
-                <div className="hero-note">
-                  <span className="mini-avatars">
-                    🦊<span>🐸</span>
-                    <span>🐼</span>
-                  </span>
-                  <span>ห้องเรียนก็ได้ ปาร์ตี้ก็ดี สนุกได้ทุกคน</span>
-                </div>
+                <dl className="admin-overview">
+                  <div><dt>ควิซของคุณ</dt><dd>{custom.length}<small>ชุด</small></dd></div>
+                  <div><dt>ห้องที่ยังไม่จบ</dt><dd>{activeRooms.filter((r) => r.phase !== "finished").length}<small>ห้อง</small></dd></div>
+                  <div><dt>รองรับต่อห้อง</dt><dd>50<small>คน</small></dd></div>
+                </dl>
               </div>
-              <div className="hero-visual" aria-hidden="true">
-                <span className="visual-star star-top">✦</span>
-                <span className="visual-star star-bottom">✦</span>
-                <div className="float-tag">
-                  <span>🔥</span> ตอบไว ได้แต้มเพิ่ม!
-                </div>
-                <div className="game-illustration">
-                  <div className="illustration-top">
-                    <span>QUIZ TIME!</span>
-                    <span>01 / 10</span>
-                  </div>
-                  <div className="illustration-question">
-                    พร้อมเป็น
-                    <br />
-                    <strong>แชมป์คนต่อไป?</strong>
-                    <span>🤔</span>
-                  </div>
-                  <div className="illustration-options">
-                    {shapes.map((s, i) => (
-                      <div key={s} className={"choice-" + i}>
-                        {s}
-                        {i === 2 && <Check size={24} />}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="trophy-float">
-                  🏆<span>YOU GOT THIS!</span>
-                </div>
-                <span className="visual-dash">〰</span>
-              </div>
+              <div className="admin-hero-preview"><QuizStagePreview /></div>
             </section>
             <section className="join-strip">
               <div className="join-intro">
@@ -647,9 +585,9 @@ function AdminApp() {
           </>
         ) : (
           <section className="library-hero">
-            <span className="eyebrow">YOUR IDEAS, YOUR QUIZZES</span>
+            <span className="eyebrow">ควิซที่คุณสร้าง</span>
             <h1>
-              คลังความสนุกของคุณ <span>✦</span>
+              คลังควิซของคุณ
             </h1>
             <p>ควิซที่บันทึกไว้ในฐานข้อมูล พร้อมเปิดเกมได้ทุกเมื่อ</p>
             <button
@@ -691,9 +629,9 @@ function AdminApp() {
           <div className="section-heading">
             <div>
               <div className="section-title">
-                <span>{view === "library" ? "📚" : "✨"}</span>
+                <BookOpen size={23} aria-hidden="true" />
                 <h2>
-                  {view === "library" ? "ควิซที่คุณสร้าง" : "หยิบควิซที่ใช่ แล้วไปสนุกกัน"}
+                  {view === "library" ? "ควิซที่บันทึกไว้" : "เลือกควิซสำหรับเกมถัดไป"}
                 </h2>
               </div>
               <p>
@@ -716,6 +654,7 @@ function AdminApp() {
                 (f) => (
                   <button
                     className={filter === f ? "filter active" : "filter"}
+                    aria-pressed={filter === f}
                     onClick={() => setFilter(f)}
                     key={f}
                   >
@@ -1032,7 +971,7 @@ function QuizEditor({
     setIndex(Math.max(0, index - 1));
   }
   return (
-    <Modal title="สร้างควิซของคุณ" onClose={onClose} wide>
+    <Modal title={initial.title ? "แก้ไขควิซ" : "สร้างควิซใหม่"} onClose={onClose} wide>
       <form
         onSubmit={async (e) => {
           e.preventDefault();
@@ -1075,6 +1014,7 @@ function QuizEditor({
               <button
                 type="button"
                 className={i === index ? "active" : ""}
+                aria-pressed={i === index}
                 key={i}
                 onClick={() => setIndex(i)}
               >
@@ -1122,6 +1062,7 @@ function QuizEditor({
               <textarea
                 rows={3}
                 placeholder="พิมพ์คำถามที่นี่..."
+                required
                 maxLength={240}
                 value={q.text}
                 onChange={(e) => update({ text: e.target.value })}
@@ -1132,18 +1073,17 @@ function QuizEditor({
                 ตัวเลือกคำตอบ <span>· เลือกวงกลมหน้าข้อที่ถูก</span>
               </legend>
               {q.options.map((o, i) => (
-                <div key={i} className={"answer-edit choice-" + i}>
-                  <input
-                    type="radio"
-                    name="correct"
-                    checked={q.correct === i}
-                    onChange={() => update({ correct: i })}
-                    aria-label={"ตั้งข้อ " + (i + 1) + " เป็นเฉลย"}
-                  />
+                <div key={i} className={"answer-edit choice-" + i + (q.correct === i ? " is-correct" : "")}>
+                  <label className="correct-answer-control">
+                    <input type="radio" name="correct" checked={q.correct === i}
+                      onChange={() => update({ correct: i })}
+                      aria-label={"ตั้งข้อ " + String.fromCharCode(65 + i) + " เป็นเฉลย"} />
+                  </label>
                   <span>{shapes[i]}</span>
                   <input
                     aria-label={"ตัวเลือก " + (i + 1)}
                     placeholder={"คำตอบ " + (i + 1)}
+                    required
                     maxLength={100}
                     value={o}
                     onChange={(e) =>
@@ -1181,7 +1121,7 @@ function QuizEditor({
         <div className="editor-footer">
           <p>
             <Layers3 size={16} />
-            {quiz.questions.length} / 30 คำถาม · บันทึกในฐานข้อมูล
+            {quiz.questions.length} / 30 คำถาม · พร้อมใช้จัดเกม
           </p>
           <button className="button primary" type="submit" disabled={saving}>
             {saving ? (

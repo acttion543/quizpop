@@ -7,6 +7,7 @@ import "./login-help.css";
 import "./game-audio.css";
 import "./room-invite.css";
 import "./arena-theme.css";
+import "./admin-theme.css";
 const bodyFont = Noto_Sans_Thai({
   subsets: ["thai", "latin"], weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap", variable: "--font-body",
