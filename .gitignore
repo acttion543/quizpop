@@ -7,3 +7,6 @@ node_modules/
 coverage/
 *.log
 service-account*.json
+
+scripts/load-test/client-result-*
+scripts/load-test/client-regression-result-*

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shouldAcceptSnapshot } from "../lib/room-snapshot";
+import { applyAnswerReceipt, shouldAcceptSnapshot } from "../lib/room-snapshot";
 import { competitionRank } from "../lib/results-rank";
 import { publicRoom } from "../lib/engine";
 import type { Room } from "../lib/types";
@@ -92,4 +92,29 @@ test("equal scores share the same competition rank", () => {
     players.map((p) => competitionRank(players, p.score)),
     [1, 1, 3, 3, 5],
   );
+});
+
+test("separate submissions cannot regress counts or erase a saved answer at the same revision", () => {
+  const saved = { ...snapshot(), answered: 12, hasAnswered: true, myChoice: 2 };
+  assert.equal(shouldAcceptSnapshot({ ...saved, answered: 11, serverNow: 4000 }, saved), false);
+  assert.equal(shouldAcceptSnapshot({ ...saved, hasAnswered: false, myChoice: null, serverNow: 4000 }, saved), false);
+  assert.equal(shouldAcceptSnapshot({ ...saved, myChoice: 1, serverNow: 4000 }, saved), false);
+  assert.equal(shouldAcceptSnapshot({ ...saved, answered: 13, serverNow: 4000 }, saved), true);
+  assert.equal(shouldAcceptSnapshot({ ...snapshot(), index: 1, serverNow: 4000 }, saved), true);
+});
+
+
+test("compact ACK confirms only the captured room, question and participant", () => {
+  const current = snapshot();
+  const receipt = { pin: current.pin, index: 0, playerId: "me", choice: 2, serverNow: 3000 };
+  const confirmed = applyAnswerReceipt(current, receipt)!;
+  assert.equal(confirmed.hasAnswered, true);
+  assert.equal(confirmed.myChoice, 2);
+  assert.equal(confirmed.myAnswer, null);
+  assert.equal(confirmed.answered, current.answered);
+  assert.deepEqual(confirmed.players, current.players);
+  assert.equal(applyAnswerReceipt({ ...current, pin: "654321" }, receipt), null);
+  assert.equal(applyAnswerReceipt({ ...current, index: 1 }, receipt), null);
+  assert.equal(applyAnswerReceipt({ ...current, playerId: "other" }, receipt), null);
+  assert.equal(applyAnswerReceipt(confirmed, receipt), null);
 });

@@ -8,3 +8,6 @@ node_modules
 tests
 README.md
 service-account*.json
+
+scripts/load-test
+docs

@@ -33,6 +33,7 @@ export type Room = {
   hostHash: string;
   hostUid?: string;
   revision?: number;
+  answerStorage?: "separate";
   questions: Question[];
   phase: "lobby" | "question" | "reveal" | "finished";
   index: number;

@@ -43,7 +43,7 @@ import { RoomInviteQr } from "@/components/room-invite-qr";
 import { roomInviteUrl } from "@/lib/room-invite";
 import { requestGameAudio } from "@/components/game-audio-provider";
 import { readRoomEvents } from "@/lib/read-room-events";
-import { shouldAcceptSnapshot } from "@/lib/room-snapshot";
+import { applyAnswerReceipt, shouldAcceptSnapshot } from "@/lib/room-snapshot";
 import { authFetch } from "@/lib/firebase-client";
 import type { PublicRoom, Question, Quiz, Room } from "@/lib/types";
 async function api(data: Record<string, unknown>, signal?: AbortSignal) {
@@ -1374,7 +1374,7 @@ function GameScreen({
   }
   async function submitChoice(choice: number, signal: AbortSignal) {
     if (!current) throw new Error("ไม่พบคำถาม");
-    const index = current.index;
+    const index = current.index, requestPin = current.pin, playerId = current.playerId;
     if (solo) {
       const next = structuredClone(solo);
       submitAnswer(next, "me", choice, index, Date.now());
@@ -1382,12 +1382,21 @@ function GameScreen({
       return;
     }
     const result = await api(
-      { action: "answer", pin: route?.pin, role: route?.role, index, choice },
+      { action: "answer", pin: requestPin, role: route?.role, index, choice },
       signal,
     );
-    if (result.room) {
+    if (latestRoom.current?.pin !== requestPin || latestRoom.current?.playerId !== playerId) return;
+    if (result.room && result.room.pin === requestPin) {
       roomRequestVersion.current++;
       acceptRoom(result.room);
+    } else if (result.ok && result.answer?.index === index && result.answer?.choice === choice) {
+      const confirmed = applyAnswerReceipt(latestRoom.current, {
+        pin: requestPin, index, playerId, choice, serverNow: result.serverNow || 0,
+      });
+      if (confirmed) {
+        roomRequestVersion.current++;
+        acceptRoom(confirmed);
+      }
     } else await refresh.current();
   }
   async function leave() {

@@ -9,7 +9,6 @@ import {
   renamePlayer,
   publicRoom,
   settle,
-  submitAnswer,
   validateQuestions,
 } from "@/lib/engine";
 import {
@@ -19,6 +18,8 @@ import {
   mutateRoom,
   rateLimit,
   readRoom,
+  hydrateRoom,
+  submitRoomAnswer,
 } from "@/lib/store";
 import { requireUser, requireAdmin } from "@/lib/auth-server";
 import { avatars, quizzes } from "@/lib/quizzes";
@@ -96,7 +97,7 @@ export async function GET(req: NextRequest) {
     const now = Date.now();
     assertActive(room, now);
     const who = identity(room, user, req.nextUrl.searchParams.get("role"));
-    return response(publicRoom(room, who.host, who.playerId, now));
+    return response(publicRoom(await hydrateRoom(room), who.host, who.playerId, Date.now()));
   } catch (e) {
     return failure(e);
   }
@@ -178,6 +179,7 @@ export async function POST(req: NextRequest) {
           expiresAt: now + 21600000,
           players: {},
           answers: {},
+          answerStorage: "separate",
         };
         if (await createRoom(room)) return response({ pin, role: "host" });
       }
@@ -209,6 +211,14 @@ export async function POST(req: NextRequest) {
       });
       return response({ ok: true });
     }
+    if (data.action === "answer") {
+      if (data.role === "host") throw new GameError("ไม่สามารถทำรายการนี้ได้", 403);
+      const result = await submitRoomAnswer(pin, user.uid, data.choice, data.index);
+      if (result.room) return response({
+        ok: true, room: publicRoom(result.room, false, user.uid, Date.now()),
+      });
+      return response({ ok: true, answer: result.answer, serverNow: Date.now() });
+    }
     if (data.action === "rename")
       await rateLimit("rename_" + hash(user.uid), 30, 60000);
     const updated = await mutateRoom(pin, (room) => {
@@ -223,8 +233,6 @@ export async function POST(req: NextRequest) {
       } else if (data.action === "rename" && who.playerId)
         renamePlayer(room, who.playerId, data.name);
       else if (data.action === "end" && who.host) room.phase = "finished";
-      else if (data.action === "answer" && who.playerId)
-        submitAnswer(room, who.playerId, data.choice, data.index, now);
       else throw new GameError("ไม่สามารถทำรายการนี้ได้", 403);
       return { room, who };
     });

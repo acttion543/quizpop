@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth-server";
 import { assertActive, GameError } from "@/lib/engine";
-import { database, readRoom } from "@/lib/store";
+import { hydrateRoom, readRoom, watchRoom } from "@/lib/store";
 import { pinCheck, roomIdentity } from "@/lib/room-access";
 import { createRoomEventStream } from "@/lib/room-events";
-import type { Room } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,10 +19,9 @@ export async function GET(req: NextRequest) {
     assertActive(room, Date.now());
     roomIdentity(room, user, role);
     const stream = createRoomEventStream({
-      initial: room,
+      initial: await hydrateRoom(room),
       identify: (r) => roomIdentity(r, user, role),
-      subscribe: (next, error) => database().collection("quizpopRooms").doc(pin)
-        .onSnapshot((doc) => next(doc.exists ? doc.data() as Room : null), error),
+      subscribe: (next, error) => watchRoom(pin, next, error),
       signal: req.signal,
     });
     return new Response(stream, {
