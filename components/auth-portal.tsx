@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { getRedirectResult, onAuthStateChanged, type User } from "firebase/auth";
+import { QuizStagePreview } from "@/components/quiz-stage-preview";
 import { LoginBrowserHelp } from "@/components/login-browser-help";
 import { requestGameAudio } from "@/components/game-audio-provider";
 import { embeddedBrowserName, loginErrorMessage } from "@/lib/login-support";
@@ -12,6 +13,8 @@ import {
   LogOut,
   Play,
   ShieldCheck,
+  Target,
+  Trophy,
   Sparkles,
   Users,
   Zap,
@@ -124,45 +127,15 @@ export function AuthPortal({
           <Logo />
           <div className="login-story-content">
             <span className="login-kicker">
-              <Sparkles size={17} />
-              LEARN TOGETHER. PLAY TOGETHER.
+              <Gamepad2 size={18} aria-hidden="true" />ควิซสดที่ทุกคนมีส่วนร่วม
             </span>
-            <h1>
-              พร้อมไหม
-              <br />
-              ที่จะ
-              <span>
-                รู้ให้สุด
-                <br />
-                สนุกให้เต็มที่
-              </span>
-              <b>?</b>
-            </h1>
-            <p>
-              เปลี่ยนทุกคำถามเป็นความท้าทาย
-              <br />
-              แล้วมาลุ้นตำแหน่งแชมป์ไปด้วยกัน
-            </p>
-            <div className="login-tiles">
-              <div>
-                ▲<small>THINK</small>
-              </div>
-              <div>
-                ◆<small>PLAY</small>
-              </div>
-              <div>
-                ●<small>LEARN</small>
-              </div>
-              <div>
-                ■<small>WIN</small>
-              </div>
-            </div>
+            <h1>รู้ให้ไว<br />ลุ้นแชมป์ไปด้วยกัน</h1>
+            <p>เข้าห้อง ตอบคำถาม แล้วลุ้นคะแนนพร้อมเพื่อน ๆ<br />ทุกคำถามคือโอกาสขึ้นเป็นแชมป์</p>
+            <QuizStagePreview />
             <div className="login-foot">
-              ห้องเรียนก็ได้ ปาร์ตี้ก็ดี <span>✦</span>
+              <Users size={16} aria-hidden="true" />ห้องเรียนก็ได้ ปาร์ตี้ก็ดี
             </div>
           </div>
-          <span className="login-star">✦</span>
-          <span className="login-ring" />
         </section>
         <section className="login-panel">
           <div className="login-mobile-logo">
@@ -170,10 +143,10 @@ export function AuthPortal({
           </div>
           <div className="login-form-card">
             <span className="login-welcome-icon">
-              {adminPath ? "🛠️" : "👋"}
+              {adminPath ? <ShieldCheck size={31} aria-hidden="true" /> : <Gamepad2 size={31} aria-hidden="true" />}
             </span>
-            <span className="eyebrow">LET THE GOOD TIMES BEGIN</span>
-            <h2>{adminPath ? "พื้นที่สำหรับแอดมิน" : "ยินดีต้อนรับเข้าเกม!"}</h2>
+            <span className="eyebrow">{adminPath ? "สำหรับผู้จัดเกม" : "เกมถัดไปกำลังรอคุณ"}</span>
+            <h2>{adminPath ? "เริ่มจัดเกมของคุณ" : "พร้อมเล่นแล้วใช่ไหม?"}</h2>
             <p>
               {adminPath
                 ? "เข้าสู่ระบบเพื่อสร้างคำถามและจัดการห้องสอบ"
@@ -234,7 +207,7 @@ export function AuthPortal({
               </p>
               <p>
                 <ShieldCheck size={18} />
-                แยกสิทธิ์ผู้ดูแลและผู้ตอบคำถาม
+                สแกน QR หรือใช้รหัสเพื่อเข้าห้อง
               </p>
             </div>
             <div className="login-role-link">
@@ -411,7 +384,7 @@ function StudentLobby({
         <section className="student-welcome">
           <span className="lobby-kicker">
             <Sparkles size={18} />
-            YOUR NEXT CHALLENGE STARTS HERE
+            เกมถัดไปของคุณเริ่มตรงนี้
           </span>
           <h1>
             สวัสดี {user.displayName?.split(" ")[0] || "ผู้ท้าชิง"} <span>👋</span>
@@ -423,7 +396,7 @@ function StudentLobby({
             แอดมินจะเป็นคนกดเริ่มเกมให้ทุกคน
           </p>
           <div className="student-welcome-art" aria-hidden="true">
-            🏆<span>✦</span>
+            <Trophy /><span>✦</span>
           </div>
         </section>
         <section className="student-join">
@@ -494,7 +467,7 @@ function StudentLobby({
             </div>
           ) : !rooms.length ? (
             <div className="empty-state">
-              <span className="empty-emoji">🛋️</span>
+              <span className="empty-emoji"><Gamepad2 size={40} aria-hidden="true" /></span>
               <h3>นั่งพักก่อน เดี๋ยวความสนุกก็มา</h3>
               <p>ยังไม่มีห้องเปิดอยู่ เมื่อแอดมินเปิดห้องจะแสดงที่นี่อัตโนมัติ</p>
             </div>
@@ -502,7 +475,7 @@ function StudentLobby({
             <div className="lobby-list">
               {rooms.map((r) => (
                 <article key={r.pin}>
-                  <span className="room-card-icon">🎯</span>
+                  <span className="room-card-icon"><Target size={29} aria-hidden="true" /></span>
                   <div>
                     <span className="room-state">
                       {r.phase === "lobby"

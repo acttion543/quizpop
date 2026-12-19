@@ -1532,7 +1532,7 @@ function GameScreen({
           <p>สแกน QR Code หรือกรอกรหัสเกมเพื่อเข้าร่วม</p>
           <div className="lobby-invite">
           <div className="pin-display">
-            <span>GAME PIN</span>
+            <span>รหัสเข้าห้อง</span>
             <strong>
               {current.pin.slice(0, 3)} {current.pin.slice(3)}
             </strong>

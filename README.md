@@ -155,6 +155,15 @@ getRedirectResult ทำงานก่อนเริ่มตรวจบั�
 
 Firestore ใช้คอลเลกชัน quizpopQuizzes, quizpopRooms และ quizpopLimits ห้องและ rate-limit มีวันหมดอายุสำหรับการตรวจในแอป การหมดอายุไม่ได้ลบเอกสารออกจากฐานข้อมูลอัตโนมัติ
 
+## UX/UI
+
+ใช้ [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) ช่วยกำหนดทิศทาง Trivia & Quiz Game
+ธีมเวทีน้ำเงิน/ทอง ปุ่มสัมผัสขนาดใหญ่ ตัวเลือกมีสีร่วมกับตัวอักษรและรูปทรง
+ฟอนต์ Noto Sans Thai และ Chakra Petch ใช้ next/font เพื่อเสิร์ฟจากเว็บเอง
+
+แนวทางเฉพาะแอปอยู่ใน [design-system/quizpop/pages/arena.md](design-system/quizpop/pages/arena.md)
+ตรวจภาพด้วย Chromium ที่ viewport 390/768/1440px; หน้าภายในเกมใช้ข้อมูลจำลองแยกจาก production
+
 ## รองรับการตอบพร้อมกัน
 
 ห้องที่สร้างใหม่แยกคำตอบรายคน ลดการแย่งเขียนเอกสารห้อง และรวมการเข้าห้องที่มาพร้อมกันเป็นชุดเล็ก ๆ
