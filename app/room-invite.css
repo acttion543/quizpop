@@ -1,0 +1,28 @@
+.lobby-invite { display:flex; justify-content:center; align-items:stretch; gap:22px; margin:30px auto 36px; max-width:760px; }
+.lobby-invite .pin-display { margin:0; flex:1; justify-content:center; max-width:none; }
+.room-qr-card { flex:0 0 280px; padding:19px 20px 17px; text-align:center; background:#fff; border:1px solid #e8e0f2; border-radius:20px; box-shadow:0 6px 0 #eae2f4; }
+.room-qr-heading { display:flex; align-items:center; justify-content:center; gap:7px; color:#987db5; font-size:10px; letter-spacing:1.8px; font-weight:700; }
+.room-qr-code { min-height:208px; margin:10px auto 3px; display:flex; justify-content:center; align-items:center; }
+.room-qr-code svg { display:block; width:208px; height:208px; max-width:100%; }
+.room-qr-card > strong { display:block; color:#52316e; font-size:14px; margin-top:5px; }
+.room-qr-card > p { color:#a08fae; font-size:10px; line-height:1.8; margin:7px 0 12px; }
+.room-qr-loading { font-size:12px; color:#a995b9; }
+.room-qr-expand { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 12px; border-radius:9px; color:#7953a6; background:#f3edff; font-size:11px; }
+.room-qr-expand:hover { background:#e9dcff; }
+.room-qr-dialog { position:fixed; inset:0; margin:auto; width:min(92vw,510px); max-height:92dvh; overflow:auto; padding:35px 28px 28px; background:white; border:1px solid #e5d8f5; border-radius:25px; box-shadow:0 25px 90px #16092f55; text-align:center; }
+.room-qr-dialog::backdrop { background:#1c1238c9; backdrop-filter:blur(5px); }
+.room-qr-close { position:absolute; right:12px; top:12px; }
+.room-qr-dialog h2 { font-size:25px; color:#49325d; margin:15px 0 12px; }
+.room-qr-dialog > svg { display:block; width:min(100%,360px); height:auto; margin:auto; }
+.room-qr-pin { color:#9d86b4; font-size:10px; letter-spacing:1.7px; margin:6px 0 12px; }
+.room-qr-pin strong { display:block; font-family:Arial,sans-serif; color:#7745ad; font-size:38px; letter-spacing:5px; margin-top:5px; }
+.room-qr-dialog > p { color:#9d8bab; font-size:11px; line-height:1.8; }
+.room-qr-link { display:block; color:#8c66b0; font-size:10px; overflow-wrap:anywhere; margin-top:8px; }
+@media(max-width:600px) {
+ .lobby-invite { flex-direction:column; gap:16px; max-width:370px; margin:24px auto 30px; }
+ .room-qr-card { flex-basis:auto; }
+ .lobby-invite .pin-display { padding:20px 16px; }
+ .lobby-invite .pin-display strong { font-size:58px; }
+ .room-qr-dialog { padding:34px 18px 22px; }
+ .room-qr-dialog h2 { font-size:21px; }
+}

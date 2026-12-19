@@ -39,6 +39,8 @@ import { AuthPortal } from "@/components/auth-portal";
 import { AnswerPanel } from "@/components/answer-panel";
 import { GameResults } from "@/components/game-results";
 import { GameMusic } from "@/components/game-music";
+import { RoomInviteQr } from "@/components/room-invite-qr";
+import { roomInviteUrl } from "@/lib/room-invite";
 import { requestGameAudio } from "@/components/game-audio-provider";
 import { readRoomEvents } from "@/lib/read-room-events";
 import { shouldAcceptSnapshot } from "@/lib/room-snapshot";
@@ -1406,9 +1408,8 @@ function GameScreen({
   }
   async function invite() {
     try {
-      await navigator.clipboard.writeText(
-        location.origin + "/?join=" + current?.pin,
-      );
+      if (!current) return;
+      await navigator.clipboard.writeText(roomInviteUrl(location.origin, current.pin));
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -1519,7 +1520,8 @@ function GameScreen({
             ห้องพร้อมแล้ว ความสนุกกำลังมา
           </div>
           <h1>{isHost ? "ชวนเพื่อนมาให้พร้อม!" : "คุณเข้าห้องแล้ว!"}</h1>
-          <p>เข้าเว็บนี้ แล้วกรอกรหัสเกมด้านล่าง</p>
+          <p>สแกน QR Code หรือกรอกรหัสเกมเพื่อเข้าร่วม</p>
+          <div className="lobby-invite">
           <div className="pin-display">
             <span>GAME PIN</span>
             <strong>
@@ -1529,6 +1531,8 @@ function GameScreen({
               <Copy size={17} />
               {copied ? "คัดลอกลิงก์แล้ว" : "คัดลอกลิงก์ชวนเพื่อน"}
             </button>
+          </div>
+          {!solo && <RoomInviteQr pin={current.pin} />}
           </div>
           {!isHost && !solo && me && (
             <div className="lobby-profile">
